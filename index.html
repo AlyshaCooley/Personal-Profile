@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alysha Cooley — Sr. HR Leader</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:#1e293b;line-height:1.6;font-size:17px}
+nav{position:fixed;top:0;width:100%;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid #e2e8f0;z-index:100;padding:0 24px}
+nav .inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px}
+nav .logo{font-weight:700;font-size:1.2rem;color:#1e40af}
+nav ul{list-style:none;display:flex;gap:28px}
+nav a{text-decoration:none;color:#475569;font-size:.95rem;font-weight:500;transition:color .2s}
+nav a:hover{color:#1e40af}
+.hamburger{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer;color:#475569}
+section{padding:100px 24px}
+.container{max-width:1100px;margin:0 auto}
+.section-title{font-size:2rem;font-weight:700;color:#0f172a;margin-bottom:12px}
+.section-sub{color:#64748b;margin-bottom:48px;font-size:1.05rem}
+.hero{min-height:100vh;display:flex;align-items:center;background:linear-gradient(135deg,#1e3a8a,#2563eb,#3b82f6);color:#fff;padding-top:60px}
+.hero .container{display:flex;align-items:center;gap:64px;flex-wrap:wrap}
+.hero-text{flex:1;min-width:280px}
+.hero-text h1{font-size:3.2rem;font-weight:800;line-height:1.15;margin-bottom:8px}
+.hero-text .role{font-size:1.4rem;color:#93c5fd;font-weight:500;margin-bottom:16px}
+.hero-text .tagline{font-size:1.1rem;color:#bfdbfe;margin-bottom:32px;max-width:520px}
+.hero-avatar{width:260px;height:260px;border-radius:50%;border:4px solid rgba(255,255,255,.25);overflow:hidden;flex-shrink:0}
+.hero-avatar img{width:100%;height:100%;object-fit:cover;object-position:center 0%}
+.btn{display:inline-block;padding:14px 32px;border-radius:10px;font-size:1rem;font-weight:600;text-decoration:none;transition:transform .15s,box-shadow .15s;cursor:pointer;border:none}
+.btn-primary{background:#fff;color:#1e40af;box-shadow:0 4px 20px rgba(0,0,0,.15)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,.2)}
+.btn-outline{border:2px solid rgba(255,255,255,.4);color:#fff;background:transparent;margin-left:12px}
+.btn-outline:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.about{background:#f8fafc}
+.about-text{max-width:800px}
+.about-text p{margin-bottom:16px;color:#334155}
+.about-highlights{display:flex;gap:24px;margin-top:32px;flex-wrap:wrap}
+.highlight{text-align:center;padding:20px;background:#fff;border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,.06);flex:1;min-width:120px}
+.highlight .num{font-size:2rem;font-weight:800;color:#2563eb}
+.highlight .label{font-size:.85rem;color:#64748b;margin-top:4px}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.skill-category h3{font-size:1.1rem;font-weight:700;color:#0f172a;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.skill-category h3 span{font-size:1.3rem}
+.skill-item{margin-bottom:14px}
+.skill-item .skill-header{display:flex;justify-content:space-between;margin-bottom:6px;font-size:.9rem;font-weight:500;color:#334155}
+.skill-bar{height:8px;background:#e2e8f0;border-radius:4px;overflow:hidden}
+.skill-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#2563eb,#3b82f6);transition:width 1s ease}
+.projects{background:#f8fafc}
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;max-width:1100px}
+.project-card{background:#fff;border-radius:16px;padding:32px;box-shadow:0 2px 16px rgba(0,0,0,.06);transition:transform .2s,box-shadow .2s;border:1px solid #e2e8f0}
+.project-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.1)}
+.project-card h3{font-size:1.2rem;color:#0f172a;margin-bottom:8px}
+.project-card p{color:#475569;font-size:.95rem;margin-bottom:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tag{padding:4px 12px;background:#eff6ff;color:#2563eb;border-radius:6px;font-size:.8rem;font-weight:500}
+.experience{margin-top:48px}
+.exp-item{border-left:3px solid #2563eb;padding-left:24px;margin-bottom:32px;position:relative}
+.exp-item::before{content:'';position:absolute;left:-7px;top:6px;width:11px;height:11px;background:#2563eb;border-radius:50%;border:2px solid #fff}
+.exp-item h3{font-size:1.1rem;color:#0f172a}
+.exp-item .dates{font-size:.9rem;color:#64748b;margin-bottom:8px}
+.exp-item p{color:#475569;font-size:.95rem}
+.contact-wrap{display:flex;gap:48px;flex-wrap:wrap}
+.contact-info{flex:1;min-width:260px}
+.contact-info p{color:#475569;margin-bottom:24px}
+.contact-detail{display:flex;align-items:center;gap:12px;margin-bottom:16px;color:#334155}
+.contact-detail span:first-child{font-size:1.2rem}
+form{flex:1;min-width:300px;display:flex;flex-direction:column;gap:16px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group label{font-size:.9rem;font-weight:600;color:#334155}
+.form-group input,.form-group textarea{padding:12px 16px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:1rem;font-family:inherit;transition:border-color .2s;outline:none;background:#fff}
+.form-group input:focus,.form-group textarea:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.form-group textarea{resize:vertical;min-height:120px}
+.form-group .error{color:#dc2626;font-size:.8rem;display:none}
+.form-group.invalid input,.form-group.invalid textarea{border-color:#dc2626}
+.form-group.invalid .error{display:block}
+.btn-submit{background:linear-gradient(135deg,#1e40af,#2563eb);color:#fff;padding:14px 32px;border:none;border-radius:10px;font-size:1rem;font-weight:600;cursor:pointer;transition:transform .15s}
+.btn-submit:hover{transform:translateY(-2px)}
+.success-msg{display:none;padding:20px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;color:#166534;text-align:center;font-weight:500}
+.success-msg.show{display:block}
+footer{background:#0f172a;color:#94a3b8;padding:48px 24px;text-align:center}
+.social-links{display:flex;justify-content:center;gap:20px;margin-bottom:20px}
+.social-links a{color:#94a3b8;text-decoration:none;font-size:1.1rem;font-weight:600;transition:color .2s;border:1px solid #334155;padding:8px 16px;border-radius:8px}
+.social-links a:hover{color:#fff;border-color:#60a5fa}
+footer p{font-size:.9rem}
+footer a{color:#60a5fa;text-decoration:none}
+.certs{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.cert{padding:10px 20px;background:linear-gradient(135deg,#eff6ff,#dbeafe);border:1px solid #93c5fd;border-radius:10px;font-size:.9rem;color:#1e40af;font-weight:600;box-shadow:0 2px 8px rgba(37,99,235,.1);transition:transform .15s}
+.cert:hover{transform:translateY(-2px)}
+.certs-title{font-size:1.2rem;font-weight:700;color:#0f172a;margin-top:40px;margin-bottom:4px}
+@media(max-width:768px){
+  nav ul{position:fixed;top:60px;left:0;right:0;background:rgba(255,255,255,.97);flex-direction:column;align-items:center;padding:24px;gap:20px;display:none;border-bottom:1px solid #e2e8f0}
+  nav ul.open{display:flex}
+  .hamburger{display:block}
+  .hero-text h1{font-size:2.2rem}
+  .hero .container{flex-direction:column-reverse;text-align:center}
+  .hero-avatar{width:180px;height:180px}
+  .btn-outline{margin-left:0;margin-top:12px}
+  section{padding:72px 20px}
+  .projects-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <div class="logo">AC</div>
+    <button class="hamburger" onclick="document.querySelector('nav ul').classList.toggle('open')" aria-label="Toggle menu">☰</button>
+    <ul onclick="this.classList.remove('open')">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="container">
+    <div class="hero-text">
+      <h1>Alysha Cooley</h1>
+      <div class="role">Sr. Human Resource Manager · SHRM-CP</div>
+      <p class="tagline">Strategic HR leader with 20+ years of experience driving talent development, operational excellence, and organizational culture across large-scale operations. Passionate about people, performance, and building inclusive workplaces.</p>
+      <a href="#projects" class="btn btn-primary">View My Work</a>
+      <a href="#contact" class="btn btn-outline">Contact Me</a>
+    </div>
+    <div class="hero-avatar">
+      <img src="alysha.png" alt="Alysha Cooley">
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container">
+    <h2 class="section-title">About Me</h2>
+    <p class="section-sub">Two decades of building teams, developing talent, and driving results.</p>
+    <div class="about-text">
+      <p>I'm a Senior Human Resource Manager at Amazon currently supporting two US/Canada business lines with ownership of 8 sites and ancillary support of 9 additional locations, covering headcounts ranging from 4,137 to 7,386. I've launched 12 sites and successfully decommissioned two, and I'm cross-trained across AR, Traditional Sortable, Make on Demand, and Merch by Amazon.</p>
+      <p>My career spans leadership roles at Amazon, Kohl's, Best Buy, Target, and Toys R Us — progressing from entry-level to senior management. I hold dual Master's degrees in Sociology and Women's Studies from the University at Albany, and I'm a proud US Army Reserves veteran who served as a Squad Leader and Equal Opportunity Instructor.</p>
+      <p>I'm passionate about performance management, AI integration in HR, talent development, and financial wellness programs for associates. I currently serve as the NACF Performance Management COE Owner, NACF Associate Financial Independence POC, and TSSL+ Compensation SME, among other network-level roles.</p>
+    </div>
+    <h3 class="certs-title">🏅 Certifications & Credentials</h3>
+    <div class="certs">
+      <div class="cert">SHRM-CP (2020)</div>
+      <div class="cert">SHRM Investigator Certification (2023)</div>
+      <div class="cert">SHRM AI + Human Ingenuity Specialist (2025)</div>
+      <div class="cert">Lean Six Sigma Yellow Belt (2023)</div>
+      <div class="cert">Certified DiSC Facilitator</div>
+      <div class="cert">Level 1 Court Master Sommelier</div>
+    </div>
+    <div class="about-highlights">
+      <div class="highlight"><div class="num">20+</div><div class="label">Years in HR & Ops</div></div>
+      <div class="highlight"><div class="num">10</div><div class="label">Sites Supported</div></div>
+      <div class="highlight"><div class="num">7,386</div><div class="label">Peak Headcount</div></div>
+      <div class="highlight"><div class="num">64%</div><div class="label">PXT Promotion Rate</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <h2 class="section-title">Skills</h2>
+    <p class="section-sub">Core competencies and areas of expertise.</p>
+    <div class="skills-grid">
+      <div class="skill-category">
+        <h3><span>🎯</span> Talent & Performance</h3>
+        <div class="skill-item"><div class="skill-header"><span>Performance Management</span><span>95%</span></div><div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span>Talent Development</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span>Compensation Strategy</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+      </div>
+      <div class="skill-category">
+        <h3><span>⚙️</span> Operations & Strategy</h3>
+        <div class="skill-item"><div class="skill-header"><span>HR Strategic Planning</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span>Site Launches & Decommissions</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span>Lean Six Sigma</span><span>75%</span></div><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+      </div>
+      <div class="skill-category">
+        <h3><span>🤖</span> Technology & Innovation</h3>
+        <div class="skill-item"><div class="skill-header"><span>AI Integration in HR</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span>Data-Driven Decision Making</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span>Process Automation</span><span>80%</span></div><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+      </div>
+      <div class="skill-category">
+        <h3><span>🤝</span> Leadership & Culture</h3>
+        <div class="skill-item"><div class="skill-header"><span>Employee Relations</span><span>95%</span></div><div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span>DEI & Inclusion</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span>Cross-team Collaboration</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="experience">
+  <div class="container">
+    <h2 class="section-title">Experience</h2>
+    <p class="section-sub">Career journey across HR and operations leadership.</p>
+    <div class="experience">
+      <div class="exp-item">
+        <h3>Sr. Human Resource Manager — Amazon</h3>
+        <div class="dates">April 2019 – Present</div>
+        <p>Supporting two US/Canada business lines across 8 sites (up to 7,386 HC). Launched 6 sites, decommissioned 2. Co-authored two all-mile policies, coded seven AI tools deployed to all Ops and PXT. NACF Performance Management COE Owner, NACF Financial Independence POC, TSSL+ Compensation SME, PXT Six Sigma Trainer, and Certified DiSC Facilitator. Achieved 64% PXT promotion rate, 100% TTR, and 41% BLNA representation.</p>
+      </div>
+      <div class="exp-item">
+        <h3>Sr. HR Business Partner — Amazon (CAE3 Make on Demand)</h3>
+        <div class="dates">April 2017 – April 2019</div>
+        <p>Launched CAE3 as HR Site Lead, decommissioned LEX3 and ONT3, launched 6 MOD/Merch sites. Led Regional TR, served as Investigations SME, and owned NACF Whistlestop, MBR, QBR, and TSSL+ OHR/PLR rollup.</p>
+      </div>
+      <div class="exp-item">
+        <h3>HR Business Partner — Amazon (BWI2 AR Sortable)</h3>
+        <div class="dates">April 2016 – April 2017</div>
+        <p>Talent and Development partner for a 5,000-associate warehouse. Unemployment SME saving $140K annually. Rolled out Forte, OLR, and SPPR/SQPR. Piloted the Pivot program resulting in the first 3 standardized separations.</p>
+      </div>
+      <div class="exp-item">
+        <h3>Executive HR Generalist — Kohl's E-Commerce</h3>
+        <div class="dates">March 2015 – April 2016</div>
+        <p>HR generalist for a 3,500-associate e-commerce distribution center. Led weekly interview events averaging 200 candidates and onboarding orientations for 150 associates. Revised policies for local law compliance and piloted updated performance appraisal program.</p>
+      </div>
+      <div class="exp-item">
+        <h3>DDC Supervisor — Best Buy</h3>
+        <div class="dates">November 2013 – March 2015</div>
+        <p>Operations manager for home delivery, recycling, and customer service. Site Productivity Captain ranked 4th in company. Led consequential reduction in force and temp replacement strategy.</p>
+      </div>
+      <div class="exp-item">
+        <h3>Operations Manager — Target Distribution Center</h3>
+        <div class="dates">May 2008 – November 2013</div>
+        <p>Led 47 direct reports in Outbound and Pack for a Top 10 distribution center. Average weekly volume of 600,000 units at 105% KPI. Designed trailer volume algorithm deployed company-wide, resulting in $1.2M continuous improvement savings.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <h2 class="section-title">Key Initiatives</h2>
+    <p class="section-sub">Highlighted projects and accomplishments.</p>
+    <div class="projects-grid">
+      <div class="project-card">
+        <h3>AI Tools for All Miles</h3>
+        <p>Co-authored and coded seven AI tools deployed across all Ops and PXT, including three NACF performance management tools. Completed SHRM AI and Human Ingenuity certification as TSSL AI SME. Sponsored intern AI concept for Amazon swag revamp.</p>
+        <div class="tags"><span class="tag">AI Integration</span><span class="tag">Performance Mgmt</span><span class="tag">NACF</span></div>
+      </div>
+      <div class="project-card">
+        <h3>All-Mile Policy Rollouts</h3>
+        <p>Co-authored two all-mile policy rollouts across Ops NA: T3 to Adapt and Exempt Performance Management. Led successful exempt pilot in TSSL resulting in full TSSL and NACF compliance for Focus dwells, biweekly entries, and NI in Focus.</p>
+        <div class="tags"><span class="tag">Policy Design</span><span class="tag">Change Management</span><span class="tag">NACF Compliance</span></div>
+      </div>
+      <div class="project-card">
+        <h3>Associate Financial Independence</h3>
+        <p>NACF Associate Financial Independence POC. Supporting Global Finance in hourly emergency fund incentive program. Document contributor for credit score improvement program "Fico" targeting 2026 rollout. Championing Neighborhood 360 and financial literacy initiatives.</p>
+        <div class="tags"><span class="tag">Financial Wellness</span><span class="tag">Global Finance</span><span class="tag">Associate Experience</span></div>
+      </div>
+      <div class="project-card">
+        <h3>Employee-Led Groups & Advocacy</h3>
+        <p>Active member of employee-led groups for Neurodiversity and Body Positivity. Co-authored the "People of Size" travel policy to allow a frustration-free experience that preserves dignity for Amazonians in need of accommodations. Beta tester for Amazon products to determine accessibility for those with neurodiversity. Candid Chatter who speaks to external candidates about these employee-led groups and affiliations.</p>
+        <div class="tags"><span class="tag">Neurodiversity</span><span class="tag">Body Positivity</span><span class="tag">Candid Chatter</span><span class="tag">Inclusion</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title">Get In Touch</h2>
+    <p class="section-sub">Interested in connecting? I'd love to hear from you.</p>
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <p>I'm always open to discussing new opportunities, mentoring, collaboration on HR initiatives, or connecting with fellow leaders. Feel free to reach out!</p>
+        <div class="contact-detail"><span>📧</span> Alyshac@amazon.com</div>
+        <div class="contact-detail"><span>📞</span> 518-588-8807</div>
+        <div class="contact-detail"><span>📍</span> South Carolina</div>
+        <div class="contact-detail"><span>🔗</span> <a href="https://www.linkedin.com/in/alyshacooley" style="color:#2563eb;text-decoration:none">linkedin.com/in/alyshacooley</a></div>
+      </div>
+      <form id="contactForm" onsubmit="return submitForm(event)" novalidate>
+        <div class="form-group"><label for="name">Name *</label><input id="name" required><span class="error">Please enter your name.</span></div>
+        <div class="form-group"><label for="email">Email *</label><input id="email" type="email" required><span class="error">Please enter a valid email.</span></div>
+        <div class="form-group"><label for="subject">Subject</label><input id="subject"></div>
+        <div class="form-group"><label for="message">Message *</label><textarea id="message" required></textarea><span class="error">Please enter a message.</span></div>
+        <button type="submit" class="btn-submit">Send Message</button>
+        <div class="success-msg" id="success">✅ Thanks for reaching out! I'll get back to you soon.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="social-links">
+    <a href="https://www.linkedin.com/in/alyshacooley" aria-label="LinkedIn">LinkedIn</a>
+    <a href="mailto:Alyshac@amazon.com" aria-label="Email">Email</a>
+  </div>
+  <p>© 2026 Alysha Cooley, M.A. SHRM-CP · <a href="mailto:Alyshac@amazon.com">Alyshac@amazon.com</a></p>
+  <p style="margin-top:8px;font-size:.8rem">Dual M.A. Sociology & Women's Studies · University at Albany</p>
+</footer>
+
+<script>
+function submitForm(e){
+  e.preventDefault();
+  let valid=true;
+  document.querySelectorAll('.form-group').forEach(g=>g.classList.remove('invalid'));
+  const name=document.getElementById('name');
+  const email=document.getElementById('email');
+  const message=document.getElementById('message');
+  if(!name.value.trim()){name.parentElement.classList.add('invalid');valid=false}
+  if(!email.value.trim()||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)){email.parentElement.classList.add('invalid');valid=false}
+  if(!message.value.trim()){message.parentElement.classList.add('invalid');valid=false}
+  if(valid){document.getElementById('contactForm').style.display='none';document.getElementById('success').classList.add('show')}
+  return false;
+}
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.skill-fill').forEach(f=>{const w=f.style.width;f.style.width='0';requestAnimationFrame(()=>f.style.width=w)});observer.unobserve(e.target)}})},{threshold:.2});
+document.querySelectorAll('.skill-category').forEach(c=>observer.observe(c));
+</script>
+</body>
+</html>
